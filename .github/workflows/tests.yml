@@ -1,0 +1,34 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test:coverage
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Install LiveKit 1.14.0
+        env:
+          LIVEKIT_RELEASE: https://github.com/livekit/livekit/releases/download/v1.14.0
+        run: |
+          cd "$RUNNER_TEMP"
+          curl --fail --silent --show-error --location "$LIVEKIT_RELEASE/livekit_1.14.0_linux_amd64.tar.gz" --output livekit_1.14.0_linux_amd64.tar.gz
+          curl --fail --silent --show-error --location "$LIVEKIT_RELEASE/checksums.txt" --output livekit-checksums.txt
+          grep ' livekit_1.14.0_linux_amd64.tar.gz$' livekit-checksums.txt | sha256sum --check
+          mkdir -p livekit-bin
+          tar -xzf livekit_1.14.0_linux_amd64.tar.gz -C livekit-bin
+          echo "$RUNNER_TEMP/livekit-bin" >> "$GITHUB_PATH"
+      - run: pnpm test:e2e

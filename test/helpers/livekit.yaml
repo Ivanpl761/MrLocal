@@ -1,0 +1,10 @@
+port: 17880
+bind_addresses:
+  - 127.0.0.1
+rtc:
+  tcp_port: 17881
+  udp_port: 17882
+keys:
+  mrlocaltest: mrlocal-test-secret-for-loopback-only
+logging:
+  level: warn

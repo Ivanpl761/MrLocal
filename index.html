@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#131716">
+  <title>MrLocal — видеовстречи</title>
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="MrLocal — главная"><span class="brand-mark" aria-hidden="true">M</span>MrLocal</a>
+    <p id="connection" class="connection" role="status" hidden></p>
+  </header>
+
+  <main>
+    <section id="lobby" class="lobby">
+      <div class="lobby-card">
+        <h1 id="lobby-title">Видеовстречи<br>по ссылке</h1>
+        <p id="lobby-description">Создайте комнату и отправьте ссылку участникам.</p>
+        <form id="lobby-form">
+          <label for="name">Ваше имя</label>
+          <input id="name" name="name" autocomplete="nickname" maxlength="60" required placeholder="Как вас представить?">
+          <div id="create-key-field" hidden>
+            <label for="create-key">Ключ организатора</label>
+            <input id="create-key" type="password" autocomplete="off">
+          </div>
+          <button id="join" class="primary" type="submit" disabled>Создать встречу</button>
+          <p id="lobby-error" class="error" role="alert" hidden></p>
+        </form>
+      </div>
+    </section>
+
+    <div id="workspace" class="workspace" hidden>
+      <section id="meeting" class="meeting" aria-labelledby="meeting-title">
+        <div class="meeting-header">
+          <div>
+            <h1 id="meeting-title">Встреча</h1>
+            <p id="participant-count" aria-live="polite"></p>
+          </div>
+          <button id="copy-invite" type="button">Ссылка для гостей</button>
+        </div>
+        <p id="invite-status" class="hint" role="status" hidden></p>
+        <input id="invite-link" type="url" aria-label="Ссылка на встречу" readonly hidden>
+        <div id="videos" class="video-grid" aria-label="Участники"></div>
+        <p id="call-error" class="error" role="alert" hidden></p>
+        <button id="play-audio" type="button" hidden>Разрешить звук</button>
+        <div class="controls" aria-label="Управление звонком">
+          <button id="microphone" type="button" aria-pressed="false">Микрофон</button>
+          <button id="camera" type="button" aria-pressed="false">Камера</button>
+          <button id="screen" type="button" aria-pressed="false">Экран</button>
+          <button id="leave" class="danger" type="button">Выйти</button>
+        </div>
+      </section>
+
+      <section id="after-call" class="meeting after-call" hidden>
+        <h1>Вы вышли из встречи</h1>
+        <p id="leave-reason" role="status" hidden></p>
+        <a id="rejoin" class="button" href="/">Вернуться</a>
+        <a class="button" href="/">На главную</a>
+      </section>
+
+      <aside id="assistant" class="assistant" aria-labelledby="assistant-title" hidden>
+        <p class="provider">DeepSeek</p>
+        <h2 id="assistant-title">Протокол встречи</h2>
+        <p id="ai-disabled" class="hint" hidden>Для обработки организатору нужен ключ DeepSeek, настроенный на сервере.</p>
+        <form id="summary-form">
+          <label for="transcript">Заметки или расшифровка</label>
+          <textarea id="transcript" maxlength="20000" rows="7" placeholder="Вставьте текст встречи или загрузите аудио ниже"></textarea>
+          <label for="audio">Аудиофайл</label>
+          <input id="audio" type="file" accept=".wav,.ogg,.opus,audio/wav,audio/ogg">
+          <p class="hint">PCM WAV или Ogg Opus, до 2 минут и 8 МиБ. Расшифровка добавится в поле заметок.</p>
+          <button id="transcribe" type="button">Распознать аудио</button>
+          <label class="consent"><input id="consent" type="checkbox"> Разрешаю отправить выбранное аудио или текст в DeepSeek. Участники согласовали передачу данных.</label>
+          <button class="primary" id="summarize" type="submit">Составить протокол</button>
+          <p id="ai-status" class="hint" role="status" hidden></p>
+          <p id="ai-error" class="error" role="alert" hidden></p>
+        </form>
+        <div id="summary-result" aria-live="polite" hidden>
+          <div id="summary-content"></div>
+          <button id="download" type="button">Скачать протокол</button>
+        </div>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
